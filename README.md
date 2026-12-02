@@ -486,10 +486,6 @@ them, keep the licence files with them.
 
 ## Licence
 
-The code in this repository does not currently declare an open-source licence
-(`package.json` says `UNLICENSED`). Add one before distributing or accepting
-contributions if that is your intent.
-
 The Sans AI name, the original browser extension and the official materials
 belong to RMIT University and the original Sans AI team. This repository is an
 unofficial port and claims no ownership over them. See the official page for the
