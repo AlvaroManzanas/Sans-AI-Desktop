@@ -1,0 +1,97 @@
+{
+  "name": "sans-ai-desktop",
+  "productName": "Sans AI Desktop (unofficial)",
+  "version": "1.1",
+  "description": "The machine resistant font. Obscure your words for social, the web or PDF.",
+  "homepage": "https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai",
+  "main": "electron/main.js",
+  "desktopName": "sans-ai.desktop",
+  "author": {
+    "name": "Alvaro Manzanas",
+    "email": "contact@amanzanas.com"
+  },
+  "license": "GPL-3.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:fonts": "node scripts/build-fonts.mjs",
+    "start": "npm run build && electron .",
+    "dev:electron": "electron .",
+    "dist": "npm run build && electron-builder --linux AppImage",
+    "dist:linux": "npm run build && electron-builder --linux AppImage deb rpm --x64",
+    "dist:win": "npm run build && electron-builder --win nsis portable --x64",
+    "test": "node scripts/core-test.mjs"
+  },
+  "devDependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "vite": "^8.4.1"
+  },
+  "build": {
+    "appId": "au.edu.rmit.sansai",
+    "productName": "Sans AI Desktop",
+    "copyright": "Copyright © 2026 Sans AI contributors",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "artifactName": "Sans-AI-Desktop-${version}-${os}-${arch}.${ext}",
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "syncDesktopName": true,
+      "maintainer": "Sans AI Desktop <contact@amanzanas.com>",
+      "vendor": "Sans AI Desktop",
+      "synopsis": "The machine resistant font",
+      "description": "Obscure your words for social, the web or PDF. Reads normally to people; scrapers copy a jumble."
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sans AI",
+      "artifactName": "Sans-AI-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Sans-AI-${version}-portable.${ext}"
+    }
+  }
+}

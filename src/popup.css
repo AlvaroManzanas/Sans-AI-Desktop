@@ -1,0 +1,143 @@
+/* Sans AI popup: minimal redesign (Figma "Sans AI — minimal redesign"). Paper, ink and one signal red on a dot grid. */
+@font-face{font-family:"Sans AI Mono";src:url("/fonts/cipher-template-screenplay.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Sans AI Wordmark";src:url("/fonts/cipher-template-manuscript.ttf") format("truetype");font-display:block}
+:root{color-scheme:light;--paper:#f4efea;--ink:#141414;--red:#e8232b;--red-dark:#c71d24;--accent:var(--red);--grey:#8a8580;--muted:#6f6a65;--rule:#14141426;--display:#141414;--display-ink:#f4efea;--mono:"Sans AI Mono",ui-monospace,Menlo,Consolas,monospace;--control-size:44px}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0 auto;width:100%;max-width:460px;min-height:100vh;background-color:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)}
+body.desktop{padding-bottom:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Masthead */
+.masthead{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0}
+.wordmark{margin:0;font:400 20px/1.2 "Sans AI Wordmark",var(--mono);letter-spacing:.06em;color:var(--red)}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--grey);font-size:10px}
+.signal{width:6px;height:6px;border-radius:50%;background:var(--red)}
+
+/* Tabs as hardware keys */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:22px 20px 0}
+.tabs [role=tab]{position:relative;min-height:42px;border:1px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:0}
+.tabs [role=tab] .n{position:absolute;top:5px;left:7px;font-size:8px;letter-spacing:0;opacity:.55}
+.tabs [role=tab]:hover{background:#1414140d}
+.tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--paper)}
+
+main{padding:18px 20px 0;display:grid;gap:14px}
+.card{display:grid;gap:10px}
+.card[hidden],.key-tools[hidden],.confirm[hidden],.copied[hidden]{display:none}
+.panel{gap:14px}
+
+/* Labels */
+.caption-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.typeface-row{display:grid;gap:6px}
+.caption{margin:0;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--grey)}
+.lede{margin:0;font-size:11px;line-height:1.5;color:var(--muted)}
+.lede strong{color:var(--ink);font-weight:700}
+.hint{font-size:10px;line-height:1.5;color:var(--grey);margin:0}
+/* In the Social and Web panels, the description sits under the result, not between the text box and the button. */
+.panel>.lede{order:9}
+.panel>.hint{order:10}
+
+.plus::before{content:"+";font-size:14px;letter-spacing:0}
+
+/* How to use: a short numbered guide at the top of each tab */
+.howto{order:-1;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.howto summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;min-height:34px;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary .q{color:var(--red);margin-right:6px}
+.howto[open] .plus::before{content:"\2212";color:var(--red)}
+.howto ol{list-style:none;counter-reset:step;margin:0;padding:0 0 12px;display:grid;gap:8px}
+.howto li{counter-increment:step;display:grid;grid-template-columns:24px 1fr;font-size:11px;line-height:1.5}
+.howto li::before{content:counter(step,decimal-leading-zero);color:var(--red);font-size:9px;padding-top:2px}
+.howto .or{grid-column:2;margin:0;color:var(--muted)}
+
+/* Controls */
+button{font:inherit;cursor:pointer;min-width:24px;min-height:var(--control-size);border-radius:6px;padding:10px 12px;border:1px solid transparent}
+button:disabled{opacity:.4;cursor:default}
+.primary{min-height:54px;border-radius:8px;background:var(--red);color:var(--paper);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.primary:hover:not(:disabled){background:var(--red-dark)}
+.secondary{background:var(--paper);color:var(--ink);border-color:var(--ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.secondary:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.text-button{background:none;border:0;color:var(--red);padding:4px 0 4px 12px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;min-height:24px}
+.text-button:hover{text-decoration:underline}
+.danger{background:var(--red);color:var(--paper);font-weight:700}
+.danger:hover{background:var(--red-dark)}
+.button-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,#output:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* Your words */
+.input-wrap{position:relative}
+textarea{display:block;width:100%;min-height:108px;border:1px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);padding:12px;font:12px/1.55 var(--mono);resize:vertical}
+textarea::placeholder,input::placeholder{color:var(--grey)}
+.copied{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:12px;border-radius:8px;background:var(--paper);border:1px solid var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;cursor:text}
+.copied strong{color:var(--red);font-weight:400}
+.confirm{margin:0;min-width:0;border:1px solid var(--red);border-radius:8px;padding:10px 12px;display:grid;gap:8px}
+.confirm legend{float:left;padding:0;font-size:12px}
+.confirm-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+select,input[type=text]{width:100%;min-height:var(--control-size);border:1px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);padding:8px 10px;font:12px var(--mono)}
+select{font-variant-numeric:tabular-nums}
+
+/* Reader / scraper split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reader,.scraper{min-width:0;border-radius:8px;padding:10px;display:grid;align-content:start;gap:6px;min-height:128px}
+.reader{background:var(--paper);border:1px solid var(--ink)}
+.scraper{background:var(--display);color:var(--display-ink)}
+.scraper .caption{color:var(--display-ink)}
+#output,.plain-output{max-height:140px;overflow:auto;white-space:pre-wrap;overflow-wrap:normal;font-size:12px;line-height:1.5;direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+.plain-output{font-family:var(--mono);overflow-wrap:anywhere}
+/* Wrapping inside a reversed bidi chunk can reorder it visibly, so long tokens in the web preview scroll instead. */
+#output:empty::before,.plain-output:empty::before,.scraped:empty::before{content:'—';color:var(--grey)}
+.preview-note{margin:0;font-size:9px;color:var(--grey)}
+.preview-note:empty{display:none}
+.scraped{font:11px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:60px;overflow:hidden;opacity:.7}
+#codes{font:9px/1.5 ui-monospace,Menlo,monospace;color:#8d8d90;max-height:48px;overflow:hidden;overflow-wrap:anywhere}
+#codes:empty{display:none}
+
+/* Counter */
+.counter{margin:0;display:grid;gap:2px}
+.count{font:400 41px/1 var(--mono);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.count.empty{opacity:.18}
+.saved{font-size:9px;color:var(--grey)}
+
+/* Advanced */
+.advanced{border-top:1px solid var(--ink)}
+.advanced summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;min-height:36px;color:var(--grey);font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.advanced summary::-webkit-details-marker{display:none}
+.advanced[open] .plus::before{content:"\2212";color:var(--red)}
+.advanced-body{display:grid;gap:10px;padding-bottom:6px}
+.key-tools{display:grid;gap:8px}
+.key-row{display:flex;gap:8px;margin:0}
+.key-row input{flex:1;min-width:0}
+.toggle{display:flex;align-items:center;gap:8px;min-height:24px;cursor:pointer;font-size:12px}
+.toggle input{width:18px;height:18px;accent-color:var(--red)}
+
+/* PDF drop zone */
+.drop{display:grid;place-items:center;align-content:center;gap:8px;text-align:center;min-height:300px;border:1px dashed var(--ink);border-radius:10px;background:var(--paper);cursor:pointer;padding:20px}
+.drop:hover,.drop.over{border-color:var(--red);border-style:solid}
+.drop:focus-within{outline:2px solid var(--red);outline-offset:2px}
+.drop.busy{opacity:.6;pointer-events:none}
+.page-icon{position:relative;width:36px;height:46px;border:1px solid var(--ink);border-radius:2px;margin-bottom:10px}
+.page-icon::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.drop-title{font-size:21px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.drop-sub{color:var(--grey);font-size:11px}
+.drop-choose{text-decoration:underline}
+
+/* Status and footer */
+#status{margin:0;font-size:10px;letter-spacing:.06em;min-height:14px;display:flex;gap:8px;align-items:baseline}
+#status:not(:empty)::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);transform:translateY(-1px)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 16px;color:var(--grey);font-size:10px;letter-spacing:.1em}
+.help-link{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 14px;border:1px solid var(--ink);border-radius:13px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:9px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.help-link span{color:var(--red);font-weight:700}
+.help-link:hover{background:var(--ink);color:var(--paper)}
+
+/* Full-page converter (pdf.html) */
+body.page{width:auto;min-height:100vh;display:flex;flex-direction:column}
+body.page main{width:100%;max-width:640px;margin:16px auto 0;flex:1;align-content:start}
+body.page .drop{min-height:220px}
+
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--paper:#141414;--ink:#f4efea;--grey:#9b958f;--muted:#b3ada7;--rule:#f4efea26;--display:#000;--display-ink:#f4efea}
+  .scraper{border:1px solid #f4efea33}
+  .tabs [role=tab]:hover{background:#f4efea14}
+  /* Red text on near-black fails contrast, so text is light in dark mode; red stays for fills, dots and the wordmark. */
+  .howto summary .q,.howto li::before,.howto[open] .plus::before,.advanced[open] .plus::before,.text-button,.copied strong,.help-link span{color:var(--ink)}
+}

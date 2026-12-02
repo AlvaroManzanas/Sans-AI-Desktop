@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self';">
+<title>Sans AI Help</title>
+<link rel="stylesheet" href="./help.css">
+</head>
+<body>
+<header class="top">
+  <p class="wordmark">SANS AI.</p>
+  <a class="back" id="back" href="#">Close</a>
+</header>
+<main>
+  <h1>Help</h1>
+  <p class="count" id="count" role="status" aria-live="polite"></p>
+  <label class="search">
+    <span class="sr-only">Search questions</span>
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 15 15" stroke="currentColor" stroke-width="1.5"/></svg>
+    <input id="search" type="search" placeholder="Search questions" autocomplete="off" spellcheck="false">
+  </label>
+  <fieldset class="chips" id="chips"><legend class="sr-only">Filter by topic</legend></fieldset>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>No matches. Try &ldquo;boxes&rdquo;, &ldquo;PDF&rdquo; or &ldquo;Facebook&rdquo;.</p>
+  <section class="stuck">
+    <p class="label">Still stuck?</p>
+    <a class="key" id="ask" href="https://docs.google.com/forms/d/e/1FAIpQLSeTpHY5Vs7mi5ezE33RKeoikDCy4uAsQNw0cRyQwAz25Bm4gw/viewform" target="_blank" rel="noopener">Ask us a question</a>
+    <p class="hint">Opens a short Google Form. Don&rsquo;t paste anything private.</p>
+  </section>
+</main>
+<footer>The machine resistant font.</footer>
+<script type="module" src="./help.js"></script>
+</body>
+</html>

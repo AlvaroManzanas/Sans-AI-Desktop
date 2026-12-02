@@ -1,0 +1,6 @@
+.result{display:grid;gap:10px}
+.result[hidden]{display:none}
+body.page .lede{order:0}
+body.page .card .hint{order:0}
+.display{margin:0;padding:20px;border-radius:10px;background:var(--display);color:var(--display-ink);font-size:12px;line-height:1.6}
+.display::before{content:"";display:inline-block;width:6px;height:6px;margin-right:10px;border-radius:50%;background:var(--red);transform:translateY(-1px)}

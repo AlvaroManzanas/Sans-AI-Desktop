@@ -1,0 +1,47 @@
+@font-face{font-family:"Sans AI Mono";src:url("/fonts/cipher-template-screenplay.ttf") format("truetype");font-display:swap}
+:root{color-scheme:light;--paper:#f4efea;--ink:#141414;--red:#e8232b;--grey:#8a8580;--rule:#14141426;--mono:"Sans AI Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;width:400px;max-width:100%;min-height:100vh;background-color:var(--paper);color:var(--ink);font:12px/1.5 var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 0}
+.wordmark{margin:0;color:var(--red);font-size:17px;letter-spacing:.06em}
+.back{display:inline-flex;align-items:center;min-height:26px;padding:0 14px;border-radius:13px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.back:focus-visible,.key:focus-visible,.chip:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main{padding:12px 20px 20px}
+h1{margin:6px 0 0;font-size:44px;line-height:1;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+.count{margin:6px 0 14px;color:var(--grey);font-size:8px;letter-spacing:.15em;text-transform:uppercase;min-height:12px}
+.count.hit{color:var(--red)}
+.search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border:1px solid var(--ink);border-radius:8px;background:var(--paper)}
+.search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:12px var(--mono);caret-color:var(--red);outline:0}
+.search input::placeholder{color:var(--grey)}
+.search input::-webkit-search-cancel-button{filter:grayscale(1)}
+.search:focus-within{box-shadow:0 0 0 2px var(--red)}
+.chips{border:0;min-width:0;display:flex;gap:6px;overflow-x:auto;margin:14px -20px 18px;padding:0 20px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:26px;padding:0 12px;border:1px solid var(--ink);border-radius:13px;background:var(--paper);color:var(--ink);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.section{display:flex;justify-content:space-between;margin:22px 0 0;padding-bottom:4px;border-bottom:1px solid var(--ink);font-size:8px;letter-spacing:.15em;text-transform:uppercase}
+.section:first-child{margin-top:0}
+.section span:first-child{color:var(--red)}
+.section span:last-child{color:var(--grey)}
+details{border-bottom:1px solid var(--rule)}
+summary{display:grid;grid-template-columns:24px 1fr 16px;align-items:start;gap:0;padding:11px 0 12px;list-style:none;cursor:pointer;font-size:12px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary .n{padding-top:3px;color:var(--grey);font-size:8px}
+summary .sign{color:var(--grey);font-size:15px;line-height:1;text-align:right}
+summary .sign::before{content:"+"}
+details[open] summary{font-weight:700}
+details[open] summary .n,details[open] summary .sign{color:var(--red)}
+details[open] summary .sign::before{content:"\2212"}
+.answer{padding:0 0 14px 24px;color:#141414c7;font-size:11px;line-height:1.5}
+.answer p{margin:0 0 8px}
+.answer p:last-child{margin:0}
+mark{background:none;color:var(--red);text-decoration:underline;text-underline-offset:2px}
+.hint{margin:8px 0 0;color:var(--grey);font-size:9px}
+.empty{margin:20px 0;color:var(--grey)}
+.stuck{margin-top:26px}
+.label{margin:0 0 6px;color:var(--grey);font-size:8px;letter-spacing:.15em;text-transform:uppercase}
+.key{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.key:hover{background:var(--ink);color:var(--paper)}
+footer{padding:0 20px 18px;color:var(--grey);font-size:9px;letter-spacing:.1em}
+@media (prefers-reduced-motion:no-preference){.chip,.key{transition:background .15s,color .15s}}
