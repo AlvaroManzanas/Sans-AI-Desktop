@@ -33,7 +33,7 @@ async function unzip(bytes, wanted) {
       const data = bytes.subarray(start, start + size);
       if (method === 0) files.set(name, data);
       else if (method === 8) files.set(name, await inflateRaw(data));
-      else throw new Error("The Word document uses a compression Sans AI can\u2019t read.");
+      else throw new Error("The Word document uses a compression Sans AI Desktop can\u2019t read.");
     }
     at += 46 + nameLength + extra + comment;
   }

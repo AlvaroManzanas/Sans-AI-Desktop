@@ -445,4 +445,4 @@ function zip(files) {
   assert(protectedPdf.coverage.substituted > 10, "pdf overlay coverage");
 }
 
-console.log("Sans AI core tests passed");
+console.log("Sans AI Desktop core tests passed");

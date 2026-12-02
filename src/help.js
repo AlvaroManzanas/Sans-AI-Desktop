@@ -4,10 +4,10 @@ var HELP = [
   {
     id: "what",
     topic: "Start",
-    q: "What is Sans AI?",
+    q: "What is Sans AI Desktop?",
     a: [
       "A free desktop app and font that keeps your writing readable to people but harder for AI scrapers to collect.",
-      "You write as normal. Sans AI swaps the hidden characters underneath, and its font draws them back as the letters you wrote. A person sees your words; a scraper copying the text gets a jumble."
+      "You write as normal. Sans AI Desktop swaps the hidden characters underneath, and its font draws them back as the letters you wrote. A person sees your words; a scraper copying the text gets a jumble."
     ]
   },
   {
@@ -15,7 +15,7 @@ var HELP = [
     topic: "Start",
     q: "Can I download it?",
     a: [
-      "Yes. Sans AI is free. Download it for Linux (AppImage, .deb or .rpm) or Windows (installer or portable .exe), with no browser extension or account needed.",
+      "Yes. Sans AI Desktop is free. Download it for Linux (AppImage, .deb or .rpm) or Windows (installer or portable .exe), with no browser extension or account needed.",
       "It is a desktop app for Linux and Windows. There is no phone or tablet version yet."
     ]
   },
@@ -41,17 +41,17 @@ var HELP = [
     topic: "Start",
     q: "How do I protect text in another app?",
     a: [
-      "Paste your words into Sans AI, obscure them, then paste the result into the site or app where you publish.",
+      "Paste your words into Sans AI Desktop, obscure them, then paste the result into the site or app where you publish.",
       "The standalone app does not install a right-click menu in your browser. Keep a plain copy of your writing for editing later."
     ]
   },
   {
     id: "tray",
     topic: "Start",
-    q: "Why is Sans AI still running after I close the window?",
+    q: "Why is Sans AI Desktop still running after I close the window?",
     a: [
-      "Closing the window hides Sans AI to the system tray, so it stays ready the next time you need it. Click the tray icon to reopen it.",
-      "To stop it completely, choose Quit Sans AI from the tray menu, or File > Quit Sans AI (Ctrl+Q)."
+      "Closing the window hides Sans AI Desktop to the system tray, so it stays ready the next time you need it. Click the tray icon to reopen it.",
+      "To stop it completely, choose Quit Sans AI Desktop from the tray menu, or File > Quit Sans AI Desktop (Ctrl+Q)."
     ]
   },
   {
@@ -131,7 +131,7 @@ var HELP = [
     topic: "PDF",
     q: "How do I protect a PDF?",
     a: [
-      "Open the PDF tab and drop your PDF or Word file in, or choose one. Sans AI then asks where to save the protected copy.",
+      "Open the PDF tab and drop your PDF or Word file in, or choose one. Sans AI Desktop then asks where to save the protected copy.",
       "Anyone who tries to copy text out of it gets scattered scraps and noise, not your lines.",
       "PDFs keep their metadata, links, bookmarks, images, tables and rules. Word files are laid out as a new PDF."
     ]
@@ -162,7 +162,7 @@ var HELP = [
     a: [
       "Yes. Drop a Word file (.docx) into the PDF tab and you get back a protected PDF of it, set in the typeface you chose.",
       "Older .doc files need saving as .docx first. For Google Docs, download as .docx or PDF. Bold and italics are kept; images, headers and footers from the Word file aren\u2019t carried over yet.",
-      "Copying Sans AI text into Word yourself and changing the font makes it readable to scrapers again, so use the PDF tab instead."
+      "Copying protected text into Word yourself and changing the font makes it readable to scrapers again, so use the PDF tab instead."
     ]
   },
   {
@@ -202,7 +202,7 @@ var HELP = [
     id: "old-posts",
     topic: "Limits",
     q: "Can I protect things I have already published?",
-    a: ["Yes. Run the text through Sans AI and republish it. Copies already saved or archived elsewhere cannot be pulled back."]
+    a: ["Yes. Run the text through Sans AI Desktop and republish it. Copies already saved or archived elsewhere cannot be pulled back."]
   },
   {
     id: "readers",

@@ -186,7 +186,7 @@ function createMainWindow() {
     minWidth: 380,
     minHeight: 620,
     show: false,
-    title: "Sans AI",
+    title: "Sans AI Desktop",
     backgroundColor: "#f4efea",
     icon: ICON,
     autoHideMenuBar: true,
@@ -283,10 +283,10 @@ function createMainWindow() {
         fs.writeFileSync(smoke.replace(/\.png$/i, ".json"), JSON.stringify(report, null, 2));
         const image = await mainWindow.webContents.capturePage();
         fs.writeFileSync(smoke, image.toPNG());
-        console.log(`Sans AI smoke screenshot: ${smoke}`);
+        console.log(`Sans AI Desktop smoke screenshot: ${smoke}`);
         console.log(JSON.stringify(report, null, 2));
       } catch (error) {
-        console.error("Sans AI smoke test failed:", error);
+        console.error("Sans AI Desktop smoke test failed:", error);
         process.exitCode = 1;
       } finally {
         app.quit();
@@ -307,7 +307,7 @@ function openHelp() {
     minWidth: 360,
     minHeight: 480,
     parent: mainWindow ?? undefined,
-    title: "Sans AI Help",
+    title: "Sans AI Desktop Help",
     backgroundColor: "#f4efea",
     icon: ICON,
     autoHideMenuBar: true,
@@ -355,12 +355,12 @@ function updateTrayMenu() {
   tray.setContextMenu(
     Menu.buildFromTemplate([
       {
-        label: visible ? "Hide Sans AI" : "Open Sans AI",
+        label: visible ? "Hide Sans AI Desktop" : "Open Sans AI Desktop",
         click: visible ? hideMainWindow : showMainWindow
       },
-      { label: "Sans AI Help", click: openHelp },
+      { label: "Sans AI Desktop Help", click: openHelp },
       { type: "separator" },
-      { label: "Quit Sans AI", click: quitApp }
+      { label: "Quit Sans AI Desktop", click: quitApp }
     ])
   );
 }
@@ -373,11 +373,11 @@ function createTray() {
     if (image.isEmpty()) throw new Error(`No tray icon at ${TRAY_ICON}`);
     tray = new Tray(image);
   } catch (error) {
-    console.error("Sans AI could not create the tray icon:", error);
+    console.error("Sans AI Desktop could not create the tray icon:", error);
     tray = null;
     return;
   }
-  tray.setToolTip("Sans AI \u2014 still running in the background");
+  tray.setToolTip("Sans AI Desktop \u2014 still running in the background");
   tray.on("click", toggleMainWindow);
   updateTrayMenu();
 }
@@ -387,9 +387,9 @@ function createMenu() {
     {
       label: "File",
       submenu: [
-        { label: "Hide Sans AI", click: hideMainWindow },
+        { label: "Hide Sans AI Desktop", click: hideMainWindow },
         { type: "separator" },
-        { label: "Quit Sans AI", accelerator: "CmdOrCtrl+Q", click: quitApp }
+        { label: "Quit Sans AI Desktop", accelerator: "CmdOrCtrl+Q", click: quitApp }
       ]
     },
     {
@@ -423,14 +423,14 @@ function createMenu() {
     {
       label: "Help",
       submenu: [
-        { label: "Sans AI Help", accelerator: "F1", click: openHelp },
+        { label: "Sans AI Desktop Help", accelerator: "F1", click: openHelp },
         {
-          label: "About Sans AI",
+          label: "About Sans AI Desktop",
           click: () => {
             dialog.showMessageBox(mainWindow ?? undefined, {
               type: "info",
-              title: "About Sans AI",
-              message: "Sans AI",
+              title: "About Sans AI Desktop",
+              message: "Sans AI Desktop",
               detail:
                 `Version ${app.getVersion()}\n\nThe machine resistant font. ` +
                 "Reads normally to people; scrapers copy a jumble.\n\n" +
@@ -478,7 +478,7 @@ ipcMain.handle("file:save", async (event, options) => {
   }
 
   const { canceled, filePath } = await dialog.showSaveDialog(win, {
-    title: options?.title ?? "Save Sans AI file",
+    title: options?.title ?? "Save Sans AI Desktop file",
     defaultPath,
     filters,
     properties: ["createDirectory", "showOverwriteConfirmation"]

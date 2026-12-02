@@ -1,4 +1,4 @@
-# Sans AI — Desktop (unofficial)
+# Sans AI Desktop
 
 A standalone desktop port of **Sans AI**, the machine resistant font. It keeps
 writing readable to people while making copied text harder for AI scrapers and
@@ -43,7 +43,7 @@ bulk collectors to use. The app runs entirely offline and ships as an AppImage,
 
 ## What it is
 
-Sans AI replaces the characters underneath your writing with a private cipher
+Sans AI Desktop replaces the characters underneath your writing with a private cipher
 and draws the original letters back with a bundled font. A person reading the
 page, PDF or post sees normal text. A scraper that copies the characters gets a
 jumble instead.
@@ -122,7 +122,7 @@ for characters the cipher font does not contain.
 
 ## What it protects against
 
-Sans AI raises the cost of bulk text collection. It is useful for published
+Sans AI Desktop raises the cost of bulk text collection. It is useful for published
 writing where casual scraping is the concern.
 
 It does **not** prevent:
@@ -142,11 +142,11 @@ Grab the package for your system from the repository's **Releases** page:
 
 | System | File | Notes |
 | --- | --- | --- |
-| Linux (any) | `Sans-AI-<version>-linux-x86_64.AppImage` | No installation needed. |
-| Debian / Ubuntu | `Sans-AI-<version>-linux-amd64.deb` | Installs a desktop entry and icon. |
-| Fedora / RHEL | `Sans-AI-<version>-linux-x86_64.rpm` | Installs a desktop entry and icon. |
-| Windows | `Sans-AI-Setup-<version>.exe` | Installer with Start menu and desktop shortcuts. |
-| Windows | `Sans-AI-<version>-portable.exe` | Runs without installing. |
+| Linux (any) | `Sans-AI-Desktop-<version>-linux-x86_64.AppImage` | No installation needed. |
+| Debian / Ubuntu | `Sans-AI-Desktop-<version>-linux-amd64.deb` | Installs a desktop entry and icon. |
+| Fedora / RHEL | `Sans-AI-Desktop-<version>-linux-x86_64.rpm` | Installs a desktop entry and icon. |
+| Windows | `Sans-AI-Desktop-Setup-<version>.exe` | Installer with Start menu and desktop shortcuts. |
+| Windows | `Sans-AI-Desktop-<version>-portable.exe` | Runs without installing. |
 
 Windows builds are not code-signed yet. Windows SmartScreen may show a warning
 the first time you run the installer or the portable executable. Choose
@@ -158,31 +158,31 @@ source.
 ### Linux AppImage
 
 ```sh
-chmod +x "Sans-AI-4.5.7-linux-x86_64.AppImage"
-"./Sans-AI-4.5.7-linux-x86_64.AppImage"
+chmod +x "Sans-AI-Desktop-1.1.0-linux-x86_64.AppImage"
+"./Sans-AI-Desktop-1.1.0-linux-x86_64.AppImage"
 ```
 
 If FUSE is not available:
 
 ```sh
-"./Sans-AI-4.5.7-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Sans-AI-Desktop-1.1.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install "./Sans-AI-4.5.7-linux-amd64.deb"
+sudo apt install "./Sans-AI-Desktop-1.1.0-linux-amd64.deb"
 ```
 
 ### Fedora / RHEL
 
 ```sh
-sudo dnf install "./Sans-AI-4.5.7-linux-x86_64.rpm"
+sudo dnf install "./Sans-AI-Desktop-1.1.0-linux-x86_64.rpm"
 ```
 
 ### Windows
 
-Run `Sans-AI-Setup-4.5.7.exe` and follow the installer. The portable executable
+Run `Sans-AI-Desktop-Setup-1.1.0.exe` and follow the installer. The portable executable
 needs no installation.
 
 ### Tray behaviour
@@ -230,7 +230,7 @@ are build-time tools.
 
 ```sh
 git clone <your-repository-url>
-cd sans-ai-desktop
+cd Sans-AI-Desktop
 
 npm ci          # or: npm install
 npm test
@@ -319,7 +319,7 @@ The workflow lives at `.github/workflows/release.yml`.
 
    ```sh
    git remote add origin git@github.com:<owner>/<repo>.git
-   git push -u origin master
+   git push -u origin main
    ```
 
 2. In **Settings → Actions → General**, allow GitHub Actions to run and give the
@@ -331,14 +331,16 @@ automatically.
 
 ### Cut a release
 
-The version in `package.json` and the tag must match:
+The current release is **1.1**. In `package.json` it is written in full semver
+form as `1.1.0`, because electron-builder requires three version parts. The tag
+may be `v1.1` or `v1.1.0`; both are treated as the same version by the workflow.
 
 ```sh
 npm version patch --no-git-tag-version   # only if bumping
 git add package.json package-lock.json
-git commit -m "Release 4.5.8"
-git tag v4.5.8
-git push origin master v4.5.8
+git commit -m "Release 1.1.0"
+git tag v1.1
+git push origin main v1.1
 ```
 
 The workflow then:
@@ -441,7 +443,7 @@ changes. It contains settings, drafts and the last result. Nothing is uploaded.
 **The AppImage will not start / FUSE missing**
 
 ```sh
-"./Sans-AI-4.5.7-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Sans-AI-Desktop-1.1.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 **No tray icon on Linux**

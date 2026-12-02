@@ -162,6 +162,6 @@ export function combineWithTemplate(
     glyphCount: map.size,
     coverage: measureCoverage(text, map),
     html,
-    document: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sans AI text</title>${html}</html>`
+    document: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sans AI Desktop text</title>${html}</html>`
   };
 }

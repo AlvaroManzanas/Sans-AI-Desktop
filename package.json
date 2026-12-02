@@ -1,11 +1,11 @@
 {
   "name": "sans-ai-desktop",
-  "productName": "Sans AI Desktop (unofficial)",
-  "version": "1.1",
+  "productName": "Sans AI Desktop",
+  "version": "1.1.0",
   "description": "The machine resistant font. Obscure your words for social, the web or PDF.",
   "homepage": "https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai",
   "main": "electron/main.js",
-  "desktopName": "sans-ai.desktop",
+  "desktopName": "sans-ai-desktop.desktop",
   "author": {
     "name": "Alvaro Manzanas",
     "email": "contact@amanzanas.com"
@@ -37,7 +37,7 @@
   "build": {
     "appId": "au.edu.rmit.sansai",
     "productName": "Sans AI Desktop",
-    "copyright": "Copyright © 2026 Sans AI contributors",
+    "copyright": "Copyright © 2026 Sans AI Desktop contributors",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -87,11 +87,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Sans AI",
-      "artifactName": "Sans-AI-Setup-${version}.${ext}"
+      "shortcutName": "Sans AI Desktop",
+      "artifactName": "Sans-AI-Desktop-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "Sans-AI-${version}-portable.${ext}"
+      "artifactName": "Sans-AI-Desktop-${version}-portable.${ext}"
     }
   }
 }

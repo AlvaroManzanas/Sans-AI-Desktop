@@ -63,8 +63,10 @@ jobs:
           xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" \
             "$app" --no-sandbox --disable-gpu
           node -e '
+            const pkg = require("./package.json");
             const report = require("./release/smoke.json");
-            if (report.title !== "Sans AI") throw new Error("Unexpected window title: " + report.title);
+            const expectedTitle = pkg.build.productName;
+            if (report.title !== expectedTitle) throw new Error("Unexpected window title: " + report.title);
             if (!Array.isArray(report.desktop) || report.desktop.length === 0) {
               throw new Error("The preload bridge did not load");
             }
@@ -139,10 +141,15 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME#v}"
           version="$(node -p "require('./package.json').version")"
-          if [ "$tag" != "$version" ]; then
-            echo "Tag $tag does not match package.json version $version" >&2
-            exit 1
-          fi
+          node -e '
+            const normalize = (value) => value.split(".").concat(["0", "0"]).slice(0, 3).map(Number).join(".");
+            const tag = normalize(process.argv[1]);
+            const version = normalize(process.argv[2]);
+            if (tag !== version) {
+              console.error(`Tag ${process.argv[1]} does not match package.json version ${process.argv[2]}`);
+              process.exit(1);
+            }
+          ' "$tag" "$version"
 
       - name: Download packages
         uses: actions/download-artifact@v4
