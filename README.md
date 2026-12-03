@@ -98,17 +98,17 @@ codepoints and embeds the matching cipher font. Page geometry, images, links,
 bookmarks and metadata are preserved. Word files are first laid out as a new
 PDF with bold and italic retained, then protected the same way.
 
-### Presets and fallbacks
+### Fonts and fallbacks
 
-Both Web and PDF offer three presets:
+Both Web and PDF offer three fonts:
 
-| Preset | Look | Source typeface |
+| Font | Look | Source typeface |
 | --- | --- | --- |
-| **Scientific paper** | Times-like, proportional | Liberation Serif |
-| **Manuscript** | Calibri-like, proportional | Carlito |
-| **Screenplay** | Courier-width, monospaced | Liberation Mono |
+| **Times New Roman** | Times-like, proportional | Liberation Serif |
+| **Calibri** | Calibri-like, proportional | Carlito |
+| **Courier New** | Courier-width, monospaced | Liberation Mono |
 
-All presets include regular, bold, italic and bold-italic variants, so the
+All fonts include regular, bold, italic and bold-italic variants, so the
 target fonts do not need to be installed.
 
 The cipher covers about 2,500 characters: Latin (including French and Spanish
@@ -158,31 +158,31 @@ source.
 ### Linux AppImage
 
 ```sh
-chmod +x "Sans-AI-Desktop-1.1.0-linux-x86_64.AppImage"
-"./Sans-AI-Desktop-1.1.0-linux-x86_64.AppImage"
+chmod +x "Sans-AI-Desktop-1.2.0-linux-x86_64.AppImage"
+"./Sans-AI-Desktop-1.2.0-linux-x86_64.AppImage"
 ```
 
 If FUSE is not available:
 
 ```sh
-"./Sans-AI-Desktop-1.1.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Sans-AI-Desktop-1.2.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install "./Sans-AI-Desktop-1.1.0-linux-amd64.deb"
+sudo apt install "./Sans-AI-Desktop-1.2.0-linux-amd64.deb"
 ```
 
 ### Fedora / RHEL
 
 ```sh
-sudo dnf install "./Sans-AI-Desktop-1.1.0-linux-x86_64.rpm"
+sudo dnf install "./Sans-AI-Desktop-1.2.0-linux-x86_64.rpm"
 ```
 
 ### Windows
 
-Run `Sans-AI-Desktop-Setup-1.1.0.exe` and follow the installer. The portable executable
+Run `Sans-AI-Desktop-Setup-1.2.0.exe` and follow the installer. The portable executable
 needs no installation.
 
 ### Tray behaviour
@@ -331,16 +331,18 @@ automatically.
 
 ### Cut a release
 
-The current release is **1.1**. In `package.json` it is written in full semver
-form as `1.1.0`, because electron-builder requires three version parts. The tag
-may be `v1.1` or `v1.1.0`; both are treated as the same version by the workflow.
+The current release is **1.2**. In `package.json` it is written in full semver
+form as `1.2.0`, because electron-builder requires three version parts. The tag
+may be `v1.2` or `v1.2.0`; both are treated as the same version by the workflow.
+Add the release notes at `.github/release-notes/<tag>.md` (for example
+`.github/release-notes/v1.2.md`); the filename must match the tag exactly.
 
 ```sh
 npm version patch --no-git-tag-version   # only if bumping
 git add package.json package-lock.json
-git commit -m "Release 1.1.0"
-git tag v1.1
-git push origin main v1.1
+git commit -m "Release 1.2.0"
+git tag v1.2
+git push origin main v1.2
 ```
 
 The workflow then:
@@ -350,7 +352,8 @@ The workflow then:
 3. Builds the NSIS installer and portable `.exe` on `windows-latest`.
 4. Smoke-tests the packaged AppImage under Xvfb.
 5. Uploads all packages as build artifacts.
-6. Creates a GitHub Release with generated notes and attaches the packages.
+6. Creates a GitHub Release titled `Sans AI Desktop <version> (Unofficial)` with
+   the notes from `.github/release-notes/<tag>.md` and attaches the packages.
 
 You can also run the workflow manually from the **Actions** tab. Manual runs
 build and upload artifacts but do not create a release.
@@ -363,7 +366,7 @@ npm test
 
 The core suite covers cipher-font generation, font-key determinism, social-mode
 perturbation, DOCX parsing and layout with bold and italic, PDF protection for
-every preset, and metadata, link and bookmark preservation. It writes no files.
+every font, and metadata, link and bookmark preservation. It writes no files.
 
 There is also a visual/integration check that builds a sample PDF, protects it
 and inspects the extracted text:
@@ -412,7 +415,7 @@ desktop/
 - `src/core/` is framework-free JavaScript shared by the UI and tests. It
   handles character coverage, cipher font generation, Unicode perturbation,
   PDF/DOCX processing and variation keys.
-- `src/app.js` is the interface. It loads the preset templates from
+- `src/app.js` is the interface. It loads the font templates from
   `public/fonts/`, drives the three panels and calls the core modules.
 - `public/fonts/` contains the generated TrueType cipher fonts and the readable
   fallbacks used to draw uncovered characters.
@@ -443,7 +446,7 @@ changes. It contains settings, drafts and the last result. Nothing is uploaded.
 **The AppImage will not start / FUSE missing**
 
 ```sh
-"./Sans-AI-Desktop-1.1.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Sans-AI-Desktop-1.2.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 **No tray icon on Linux**

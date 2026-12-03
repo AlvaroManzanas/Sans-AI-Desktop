@@ -45,3 +45,14 @@ mark{background:none;color:var(--red);text-decoration:underline;text-underline-o
 .key:hover{background:var(--ink);color:var(--paper)}
 footer{padding:0 20px 18px;color:var(--grey);font-size:9px;letter-spacing:.1em}
 @media (prefers-reduced-motion:no-preference){.chip,.key{transition:background .15s,color .15s}}
+
+/* About window */
+body.about{width:auto;max-width:520px;margin:0 auto}
+.about h1{font-size:34px}
+.about .version{margin:8px 0 18px;color:var(--grey);font-size:9px;letter-spacing:.12em;text-transform:uppercase;min-height:12px}
+.about p{margin:0 0 10px;font-size:12px;line-height:1.6}
+.about section{margin:18px 0;padding-top:16px;border-top:1px solid var(--rule)}
+.about h2{margin:0 0 6px;color:var(--grey);font-size:9px;font-weight:400;letter-spacing:.15em;text-transform:uppercase}
+.about a{color:var(--red);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.about a:hover{color:var(--ink)}
+.about .hint{margin-top:22px;font-size:9px;line-height:1.55}

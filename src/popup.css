@@ -4,7 +4,7 @@
 :root{color-scheme:light;--paper:#f4efea;--ink:#141414;--red:#e8232b;--red-dark:#c71d24;--accent:var(--red);--grey:#8a8580;--muted:#6f6a65;--rule:#14141426;--display:#141414;--display-ink:#f4efea;--mono:"Sans AI Mono",ui-monospace,Menlo,Consolas,monospace;--control-size:44px}
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0 auto;width:100%;max-width:460px;min-height:100vh;background-color:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)}
+body{margin:0 auto;width:100%;max-width:1380px;min-height:100vh;background-color:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)}
 body.desktop{padding-bottom:8px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
@@ -21,10 +21,10 @@ body.desktop{padding-bottom:8px}
 .tabs [role=tab]:hover{background:#1414140d}
 .tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--paper)}
 
-main{padding:18px 20px 0;display:grid;gap:14px}
-.card{display:grid;gap:10px}
+main{padding:18px 20px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+.card{display:grid;gap:10px;min-width:0}
 .card[hidden],.key-tools[hidden],.confirm[hidden],.copied[hidden]{display:none}
-.panel{gap:14px}
+.panel{gap:14px;min-width:0}
 
 /* Labels */
 .caption-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -65,8 +65,8 @@ button:disabled{opacity:.4;cursor:default}
 button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,#output:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 /* Your words */
-.input-wrap{position:relative}
-textarea{display:block;width:100%;min-height:108px;border:1px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);padding:12px;font:12px/1.55 var(--mono);resize:vertical}
+.input-wrap{position:relative;min-width:0;max-width:100%}
+textarea{display:block;width:100%;max-width:100%;min-height:108px;border:1px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);padding:12px;font:12px/1.55 var(--mono);resize:both}
 textarea::placeholder,input::placeholder{color:var(--grey)}
 .copied{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:12px;border-radius:8px;background:var(--paper);border:1px solid var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;cursor:text}
 .copied strong{color:var(--red);font-weight:400}
@@ -84,6 +84,9 @@ select{font-variant-numeric:tabular-nums}
 .scraper .caption{color:var(--display-ink)}
 #output,.plain-output{max-height:140px;overflow:auto;white-space:pre-wrap;overflow-wrap:normal;font-size:12px;line-height:1.5;direction:ltr;unicode-bidi:isolate;color:var(--ink)}
 .plain-output{font-family:var(--mono);overflow-wrap:anywhere}
+@media(min-width:900px){
+  .split{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
 /* Wrapping inside a reversed bidi chunk can reorder it visibly, so long tokens in the web preview scroll instead. */
 #output:empty::before,.plain-output:empty::before,.scraped:empty::before{content:'—';color:var(--grey)}
 .preview-note{margin:0;font-size:9px;color:var(--grey)}

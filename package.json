@@ -1,7 +1,7 @@
 {
   "name": "sans-ai-desktop",
   "productName": "Sans AI Desktop",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "The machine resistant font. Obscure your words for social, the web or PDF.",
   "homepage": "https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai",
   "main": "electron/main.js",

@@ -16,7 +16,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(root, "src/index.html"),
-        help: resolve(root, "src/help.html")
+        help: resolve(root, "src/help.html"),
+        about: resolve(root, "src/about.html")
       }
     }
   },

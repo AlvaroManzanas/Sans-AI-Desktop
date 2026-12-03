@@ -38,9 +38,9 @@ const MAX_PDF_BYTES = 50 * 1024 * 1024;
 const TYPEFACE_KEY = "typeface";
 const DEFAULT_TYPEFACE = "scientific";
 const TYPEFACES = Object.freeze([
-  { value: "scientific", label: "Scientific paper (Times-like)", short: "Scientific" },
-  { value: "manuscript", label: "Manuscript (Calibri-like)", short: "Manuscript" },
-  { value: "screenplay", label: "Screenplay (Sans Mono)", short: "Screenplay" }
+  { value: "scientific", label: "Times New Roman (Liberation Serif)", short: "Times New Roman" },
+  { value: "manuscript", label: "Calibri (Carlito)", short: "Calibri" },
+  { value: "screenplay", label: "Courier New (Liberation Mono)", short: "Courier New" }
 ]);
 const TYPEFACE_VALUES = TYPEFACES.map((typeface) => typeface.value);
 const TYPEFACE_BY_VALUE = Object.fromEntries(TYPEFACES.map((typeface) => [typeface.value, typeface]));
@@ -97,7 +97,7 @@ function setTypeface(value, announce = false) {
     if (select) select.value = typeface;
   }
   if (announce) {
-    $("status").textContent = `Preset: ${TYPEFACE_BY_VALUE[typeface].label}. Obscure or convert again to apply.`;
+    $("status").textContent = `Font: ${TYPEFACE_BY_VALUE[typeface].label}. Obscure or convert again to apply.`;
   }
   return typeface;
 }

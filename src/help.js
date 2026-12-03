@@ -141,8 +141,8 @@ var HELP = [
     topic: "PDF",
     q: "Will my screenplay layout change?",
     a: [
-      "Pages keep their size and text keeps its position. Screenplay is monospaced with Courier\u2019s widths, so screenplay timing holds exactly.",
-      "Scientific paper and Manuscript are proportional. They fit each line to its original width, which suits papers and reports but can shift individual words slightly."
+      "Pages keep their size and text keeps its position. Courier New keeps the original Courier widths, so screenplay timing holds exactly.",
+      "Times New Roman and Calibri are proportional. They fit each line to its original width, which suits papers and reports but can shift individual words slightly."
     ]
   },
   {
@@ -150,8 +150,8 @@ var HELP = [
     topic: "PDF",
     q: "Can I use Calibri, Times New Roman or a monospaced font?",
     a: [
-      "Yes. Choose Scientific paper (Times-like), Manuscript (Calibri-like) or Screenplay (Sans Mono) under Presets before you convert. Screenplay is the original Courier-width font for screenplays.",
-      "The presets and their bold and italic variants are bundled, so you do not need Calibri or Times New Roman installed. French and Spanish accents, modern and polytonic Greek, punctuation such as en dashes, ellipses, non-breaking hyphens and primes, superscripts, subscripts, arrows and mathematical symbols are covered by the cipher; rare characters are drawn in the matching bundled typeface and stay readable.",
+      "Yes. Choose Times New Roman (Liberation Serif), Calibri (Carlito) or Courier New (Liberation Mono) under Font before you convert. Courier New is the original Courier-width font for screenplays.",
+      "The fonts and their bold and italic variants are bundled, so you do not need Calibri or Times New Roman installed. French and Spanish accents, modern and polytonic Greek, punctuation such as en dashes, ellipses, non-breaking hyphens and primes, superscripts, subscripts, arrows and mathematical symbols are covered by the cipher; rare characters are drawn in the matching bundled typeface and stay readable.",
       "The Web tab has the same choice under Advanced. There, characters outside the cipher fall back to your reader\u2019s closest installed match."
     ]
   },

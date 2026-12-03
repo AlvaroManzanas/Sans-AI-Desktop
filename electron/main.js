@@ -21,6 +21,7 @@ const ORIGIN = `${SCHEME}://bundle`;
 const RENDERER_DIR = path.join(__dirname, "..", "dist");
 const ICON = path.join(__dirname, "..", "build", "icon.png");
 const TRAY_ICON = path.join(RENDERER_DIR, "tray.png");
+const DEFAULT_ZOOM_FACTOR = 1.2;
 
 // Keep the profile directory stable even if the product display name changes,
 // so drafts and settings survive upgrades.
@@ -41,6 +42,7 @@ protocol.registerSchemesAsPrivileged([
 
 let mainWindow = null;
 let helpWindow = null;
+let aboutWindow = null;
 let tray = null;
 let isQuitting = false;
 
@@ -185,6 +187,7 @@ function createMainWindow() {
     height: 860,
     minWidth: 380,
     minHeight: 620,
+    maxWidth: 1380,
     show: false,
     title: "Sans AI Desktop",
     backgroundColor: "#f4efea",
@@ -198,7 +201,10 @@ function createMainWindow() {
     }
   });
   secureWindow(mainWindow);
-  mainWindow.once("ready-to-show", () => mainWindow.show());
+  mainWindow.once("ready-to-show", () => {
+    mainWindow.webContents.setZoomFactor(DEFAULT_ZOOM_FACTOR);
+    mainWindow.show();
+  });
   mainWindow.on("close", (event) => {
     if (isQuitting || !tray) return;
     event.preventDefault();
@@ -325,6 +331,42 @@ function openHelp() {
   helpWindow.loadURL(`${ORIGIN}/help.html`);
 }
 
+function openAbout() {
+  if (aboutWindow && !aboutWindow.isDestroyed()) {
+    aboutWindow.show();
+    aboutWindow.focus();
+    return;
+  }
+  aboutWindow = new BrowserWindow({
+    width: 560,
+    height: 560,
+    minWidth: 420,
+    minHeight: 420,
+    parent: mainWindow ?? undefined,
+    title: "About Sans AI Desktop",
+    backgroundColor: "#f4efea",
+    icon: ICON,
+    autoHideMenuBar: true,
+    webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true
+    }
+  });
+  const win = aboutWindow;
+  secureWindow(win);
+  win.on("closed", () => {
+    aboutWindow = null;
+  });
+  win.loadURL(`${ORIGIN}/about.html`);
+  win.webContents.once("did-finish-load", () => {
+    win.webContents.executeJavaScript(
+      `document.getElementById("version").textContent = ${JSON.stringify(`Version ${app.getVersion()}`)};`
+    );
+  });
+}
+
 function showMainWindow() {
   if (!mainWindow || mainWindow.isDestroyed()) {
     createMainWindow();
@@ -426,18 +468,7 @@ function createMenu() {
         { label: "Sans AI Desktop Help", accelerator: "F1", click: openHelp },
         {
           label: "About Sans AI Desktop",
-          click: () => {
-            dialog.showMessageBox(mainWindow ?? undefined, {
-              type: "info",
-              title: "About Sans AI Desktop",
-              message: "Sans AI Desktop",
-              detail:
-                `Version ${app.getVersion()}\n\nThe machine resistant font. ` +
-                "Reads normally to people; scrapers copy a jumble.\n\n" +
-                "By TBWA\\Melbourne with RMIT University.",
-              buttons: ["OK"]
-            });
-          }
+          click: openAbout
         }
       ]
     }
