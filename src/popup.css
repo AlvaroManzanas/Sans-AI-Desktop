@@ -1,24 +1,44 @@
-/* Sans AI popup: minimal redesign (Figma "Sans AI — minimal redesign"). Paper, ink and one signal red on a dot grid. */
+/* Sans AI popup: minimal redesign (Figma "Sans AI — minimal redesign"). Paper, ink and one signal red on a dot grid, with Original, Arctic and Petal palettes. */
 @font-face{font-family:"Sans AI Mono";src:url("/fonts/cipher-template-screenplay.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"Sans AI Wordmark";src:url("/fonts/cipher-template-manuscript.ttf") format("truetype");font-display:block}
-:root{color-scheme:light;--paper:#f4efea;--ink:#141414;--red:#e8232b;--red-dark:#c71d24;--accent:var(--red);--grey:#8a8580;--muted:#6f6a65;--rule:#14141426;--display:#141414;--display-ink:#f4efea;--mono:"Sans AI Mono",ui-monospace,Menlo,Consolas,monospace;--control-size:44px}
+@font-face{font-family:"Sans AI Serif";src:url("/fonts/fallback-scientific.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Sans AI Sans";src:url("/fonts/fallback-manuscript.ttf") format("truetype");font-display:swap}
+:root{color-scheme:light;--paper:#f4efea;--ink:#141414;--red:#e8232b;--red-dark:#c71d24;--accent:var(--red);--grey:#8a8580;--muted:#6f6a65;--rule:#14141426;--display:#141414;--display-ink:#f4efea;--display-border:transparent;--hover:#1414140d;--code:#8d8d90;--wordmark:var(--red);--mono:"Sans AI Mono",ui-monospace,Menlo,Consolas,monospace;--control-size:44px}
+:root[data-theme=arctic]{color-scheme:dark;--paper:#00171f;--ink:#f0f7f4;--red:#00a8e8;--red-dark:#007ea7;--accent:#ffc300;--grey:#8bb6c6;--muted:#aacbd6;--rule:#f0f7f426;--display:#001017;--display-ink:#f0f7f4;--display-border:#f0f7f433;--hover:#f0f7f414;--code:#8bb6c6;--wordmark:#ffc300;--mono:"Sans AI Serif","Liberation Serif",Georgia,serif}
+:root[data-theme=petal]{color-scheme:light;--paper:#fdfdcb;--ink:#4a1c34;--red:#b23a6c;--red-dark:#8f2c55;--accent:#e27396;--grey:#8b5b70;--muted:#6e4054;--rule:#4a1c3426;--display:#4a1c34;--display-ink:#fdfdcb;--display-border:transparent;--hover:#c54c8214;--code:#a87890;--wordmark:#c54c82;--mono:"Sans AI Sans",Carlito,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0 auto;width:100%;max-width:1380px;min-height:100vh;background-color:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)}
+body{margin:0 auto;width:100%;max-width:828px;min-height:100vh;background-color:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)}
 body.desktop{padding-bottom:8px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
+/* Top toolbar: actions sit above the masthead so more can be added later. */
+.toolbar{display:grid;gap:10px;padding:12px 20px 0}
+.toolbar-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.toolbar-button,.theme-button{height:26px;min-height:26px;border:1px solid var(--ink);border-radius:13px;background:var(--paper);color:var(--ink);padding:0 12px;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.toolbar-button{background:none;border-color:var(--red);color:var(--red)}
+.toolbar-button:hover:not(:disabled){background:var(--red);color:var(--paper)}
+.theme-menu{position:relative}
+.theme-button{position:relative;display:inline-flex;align-items:center;gap:5px;padding-right:28px}
+.theme-button::after{content:"";position:absolute;right:12px;top:9px;width:5px;height:5px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.theme-button:hover,.theme-button[aria-expanded=true]{background:var(--hover)}
+.theme-options{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:100%;display:grid;gap:2px;padding:5px;border:1px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:0 10px 24px #00000026}
+.theme-options[hidden]{display:none}
+.theme-option{min-height:30px;border:0;border-radius:6px;background:transparent;color:var(--ink);padding:0 10px;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:left;white-space:nowrap}
+.theme-option:hover,.theme-option:focus-visible{background:var(--hover)}
+.theme-option[aria-checked=true],.theme-option[aria-checked=true]:hover{background:var(--ink);color:var(--paper)}
+
 /* Masthead */
-.masthead{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0}
-.wordmark{margin:0;font:400 20px/1.2 "Sans AI Wordmark",var(--mono);letter-spacing:.06em;color:var(--red)}
+.masthead{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0}
+.wordmark{margin:0;font:400 20px/1.2 "Sans AI Wordmark",var(--mono);letter-spacing:.06em;color:var(--wordmark)}
 .tag{display:inline-flex;align-items:center;gap:8px;color:var(--grey);font-size:10px}
-.signal{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.signal{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
 /* Tabs as hardware keys */
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:22px 20px 0}
 .tabs [role=tab]{position:relative;min-height:42px;border:1px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:0}
 .tabs [role=tab] .n{position:absolute;top:5px;left:7px;font-size:8px;letter-spacing:0;opacity:.55}
-.tabs [role=tab]:hover{background:#1414140d}
+.tabs [role=tab]:hover:not([aria-selected=true]){background:var(--hover)}
 .tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--paper)}
 
 main{padding:18px 20px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
@@ -65,6 +85,8 @@ button:disabled{opacity:.4;cursor:default}
 button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,#output:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 /* Your words */
+#compose .caption-row{justify-content:center}
+#compose .caption-row .caption{font-size:10px}
 .input-wrap{position:relative;min-width:0;max-width:100%}
 textarea{display:block;width:100%;max-width:100%;min-height:108px;border:1px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);padding:12px;font:12px/1.55 var(--mono);resize:both}
 textarea::placeholder,input::placeholder{color:var(--grey)}
@@ -80,19 +102,16 @@ select{font-variant-numeric:tabular-nums}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .reader,.scraper{min-width:0;border-radius:8px;padding:10px;display:grid;align-content:start;gap:6px;min-height:128px}
 .reader{background:var(--paper);border:1px solid var(--ink)}
-.scraper{background:var(--display);color:var(--display-ink)}
+.scraper{background:var(--display);color:var(--display-ink);border:1px solid var(--display-border)}
 .scraper .caption{color:var(--display-ink)}
 #output,.plain-output{max-height:140px;overflow:auto;white-space:pre-wrap;overflow-wrap:normal;font-size:12px;line-height:1.5;direction:ltr;unicode-bidi:isolate;color:var(--ink)}
 .plain-output{font-family:var(--mono);overflow-wrap:anywhere}
-@media(min-width:900px){
-  .split{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-}
 /* Wrapping inside a reversed bidi chunk can reorder it visibly, so long tokens in the web preview scroll instead. */
 #output:empty::before,.plain-output:empty::before,.scraped:empty::before{content:'—';color:var(--grey)}
 .preview-note{margin:0;font-size:9px;color:var(--grey)}
 .preview-note:empty{display:none}
 .scraped{font:11px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:60px;overflow:hidden;opacity:.7}
-#codes{font:9px/1.5 ui-monospace,Menlo,monospace;color:#8d8d90;max-height:48px;overflow:hidden;overflow-wrap:anywhere}
+#codes{font:9px/1.5 ui-monospace,Menlo,monospace;color:var(--code);max-height:48px;overflow:hidden;overflow-wrap:anywhere}
 #codes:empty{display:none}
 
 /* Counter */
@@ -138,9 +157,7 @@ body.page main{width:100%;max-width:640px;margin:16px auto 0;flex:1;align-conten
 body.page .drop{min-height:220px}
 
 @media(prefers-color-scheme:dark){
-  :root{color-scheme:dark;--paper:#141414;--ink:#f4efea;--grey:#9b958f;--muted:#b3ada7;--rule:#f4efea26;--display:#000;--display-ink:#f4efea}
-  .scraper{border:1px solid #f4efea33}
-  .tabs [role=tab]:hover{background:#f4efea14}
+  :root{color-scheme:dark;--paper:#141414;--ink:#f4efea;--grey:#9b958f;--muted:#b3ada7;--rule:#f4efea26;--display:#000;--display-ink:#f4efea;--display-border:#f4efea33;--hover:#f4efea14;--code:#a8a29c}
   /* Red text on near-black fails contrast, so text is light in dark mode; red stays for fills, dots and the wordmark. */
   .howto summary .q,.howto li::before,.howto[open] .plus::before,.advanced[open] .plus::before,.text-button,.copied strong,.help-link span{color:var(--ink)}
 }

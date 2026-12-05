@@ -5,13 +5,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; worker-src 'self' blob:;">
 <title>Sans AI Desktop</title>
+<script src="/theme-init.js"></script>
 <link rel="stylesheet" href="./popup.css">
 <link rel="stylesheet" href="./pdf.css">
 </head>
 <body class="desktop">
+<div class="toolbar">
+  <div class="toolbar-actions">
+    <div class="theme-menu">
+      <button id="theme-button" class="theme-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-options">
+        <span>Theme:</span> <span id="theme-value" class="theme-value">Original</span>
+      </button>
+      <div id="theme-options" class="theme-options" role="menu" aria-label="Theme" hidden>
+        <button class="theme-option" type="button" role="menuitemradio" data-theme="original" aria-checked="true">Original</button>
+        <button class="theme-option" type="button" role="menuitemradio" data-theme="arctic" aria-checked="false">Arctic</button>
+        <button class="theme-option" type="button" role="menuitemradio" data-theme="petal" aria-checked="false">Petal</button>
+      </div>
+    </div>
+    <button id="clear" class="toolbar-button" type="button" aria-expanded="false" aria-controls="clear-confirm">Clear</button>
+  </div>
+  <fieldset id="clear-confirm" class="confirm" hidden>
+    <legend>Clear your text and saved result?</legend>
+    <div class="confirm-actions"><button id="clear-cancel" class="secondary" type="button">Cancel</button><button id="clear-confirm-button" class="danger" type="button">Clear</button></div>
+  </fieldset>
+</div>
 <header class="masthead">
   <h1 class="wordmark">SANS AI.</h1>
-  <span class="tag"><span class="version">v1.2.0 &middot; Desktop</span><span class="signal" aria-hidden="true"></span></span>
+  <span class="tag"><span class="version">v1.3.0 &middot; Desktop</span><span class="signal" aria-hidden="true"></span></span>
 </header>
 <div class="tabs" role="tablist" aria-label="Where you’re publishing">
   <button id="tab-social" role="tab" type="button" aria-selected="false" aria-controls="panel-social" tabindex="-1"><span class="n" aria-hidden="true">01</span>Social</button>
@@ -20,11 +40,7 @@
 </div>
 <main>
   <section id="compose" class="card">
-    <div class="caption-row"><label class="caption" for="input">Your words</label><button id="clear" class="text-button" type="button" aria-expanded="false" aria-controls="clear-confirm">Clear</button></div>
-    <fieldset id="clear-confirm" class="confirm" hidden>
-      <legend>Clear your text and saved result?</legend>
-      <div class="confirm-actions"><button id="clear-cancel" class="secondary" type="button">Cancel</button><button id="clear-confirm-button" class="danger" type="button">Clear</button></div>
-    </fieldset>
+    <div class="caption-row"><label class="caption" for="input">Your words</label></div>
     <div class="input-wrap">
       <textarea id="input" placeholder="Enter or paste words here." spellcheck="false"></textarea>
       <p id="copied" class="copied" hidden></p>

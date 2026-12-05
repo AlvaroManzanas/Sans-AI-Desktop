@@ -31,6 +31,9 @@ import {
 } from "./core/state.js";
 
 const $ = (id) => document.getElementById(id);
+const themeButton = $("theme-button");
+const themeOptions = $("theme-options");
+const themeOptionButtons = [...themeOptions.querySelectorAll("[data-theme]")];
 const SCRAPED_PREVIEW = 160;
 const CODE_PREVIEW = 40;
 const UNREADABLE = "Couldn\u2019t read the saved result, so it isn\u2019t shown. Your text was kept.";
@@ -44,6 +47,15 @@ const TYPEFACES = Object.freeze([
 ]);
 const TYPEFACE_VALUES = TYPEFACES.map((typeface) => typeface.value);
 const TYPEFACE_BY_VALUE = Object.fromEntries(TYPEFACES.map((typeface) => [typeface.value, typeface]));
+const THEME_KEY = "theme";
+const DEFAULT_THEME = "original";
+const THEMES = Object.freeze([
+  { value: "original", label: "Original" },
+  { value: "arctic", label: "Arctic" },
+  { value: "petal", label: "Petal" }
+]);
+const THEME_VALUES = THEMES.map((theme) => theme.value);
+const THEME_BY_VALUE = Object.fromEntries(THEMES.map((theme) => [theme.value, theme]));
 const count = (value) => value.toLocaleString("en");
 const plural = (value, word) => `${count(value)} ${word}${value === 1 ? "" : "s"}`;
 
@@ -100,6 +112,40 @@ function setTypeface(value, announce = false) {
     $("status").textContent = `Font: ${TYPEFACE_BY_VALUE[typeface].label}. Obscure or convert again to apply.`;
   }
   return typeface;
+}
+
+function readTheme() {
+  const value = readKey(THEME_KEY);
+  return THEME_VALUES.includes(value) ? value : DEFAULT_THEME;
+}
+
+function applyTheme(value) {
+  const theme = THEME_VALUES.includes(value) ? value : DEFAULT_THEME;
+  document.documentElement.dataset.theme = theme;
+  writeKey(THEME_KEY, theme);
+  $("theme-value").textContent = THEME_BY_VALUE[theme].label;
+  for (const option of themeOptionButtons) {
+    option.setAttribute("aria-checked", String(option.dataset.theme === theme));
+  }
+  return theme;
+}
+
+function openThemeMenu() {
+  themeOptions.hidden = false;
+  themeButton.setAttribute("aria-expanded", "true");
+  const selected = themeOptionButtons.find((option) => option.getAttribute("aria-checked") === "true");
+  (selected ?? themeOptionButtons[0]).focus();
+}
+
+function closeThemeMenu(focusButton = true) {
+  themeOptions.hidden = true;
+  themeButton.setAttribute("aria-expanded", "false");
+  if (focusButton) themeButton.focus();
+}
+
+function chooseTheme(value) {
+  applyTheme(value);
+  closeThemeMenu();
 }
 
 function leadingCodePoints(text, limit) {
@@ -631,7 +677,8 @@ $("clear-confirm-button").addEventListener("click", async () => {
     hideCopied();
     await render(undefined);
     closeClearConfirm(false);
-    $("input").focus();
+    if ($("compose").hidden) $("tab-pdf").focus();
+    else $("input").focus();
     $("status").textContent = "Cleared.";
   } catch (error) {
     $("status").textContent = error.message;
@@ -643,6 +690,49 @@ $("clear-confirm-button").addEventListener("click", async () => {
 for (const id of ["web-typeface", "pdf-typeface"]) {
   $(id).addEventListener("change", (event) => setTypeface(event.target.value, true));
 }
+
+themeButton.addEventListener("click", () => {
+  if (themeOptions.hidden) openThemeMenu();
+  else closeThemeMenu();
+});
+
+themeButton.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  event.preventDefault();
+  if (themeOptions.hidden) openThemeMenu();
+});
+
+themeOptions.addEventListener("click", (event) => {
+  const option = event.target.closest("[data-theme]");
+  if (option) chooseTheme(option.dataset.theme);
+});
+
+themeOptions.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeThemeMenu();
+    return;
+  }
+  if (event.key === "Tab") {
+    closeThemeMenu(false);
+    return;
+  }
+  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const index = themeOptionButtons.indexOf(document.activeElement);
+  const next =
+    event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? themeOptionButtons.length - 1
+        : (index + (event.key === "ArrowDown" ? 1 : -1) + themeOptionButtons.length) %
+          themeOptionButtons.length;
+  themeOptionButtons[next].focus();
+});
+
+document.addEventListener("pointerdown", (event) => {
+  if (!themeOptions.hidden && !event.target.closest(".theme-menu")) closeThemeMenu(false);
+});
 
 $("help-link").addEventListener("click", (event) => {
   event.preventDefault();
@@ -691,5 +781,6 @@ async function restore() {
   }
 }
 
+applyTheme(readTheme());
 setTypeface(readTypeface());
 restore();

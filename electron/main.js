@@ -187,7 +187,6 @@ function createMainWindow() {
     height: 860,
     minWidth: 380,
     minHeight: 620,
-    maxWidth: 1380,
     show: false,
     title: "Sans AI Desktop",
     backgroundColor: "#f4efea",

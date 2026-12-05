@@ -1,5 +1,9 @@
 # Sans AI Desktop
 
+<p align="center">
+  <img src="build/screenshot.png" alt="Sans AI Desktop screenshot" width="372">
+</p>
+
 A standalone desktop port of **Sans AI**, the machine resistant font. It keeps
 writing readable to people while making copied text harder for AI scrapers and
 bulk collectors to use. The app runs entirely offline and ships as an AppImage,
@@ -63,6 +67,10 @@ The desktop app provides three workflows:
 
 A system tray icon keeps the app available in the background after the window
 is closed.
+
+The interface has three themes: **Original**, **Arctic** (a dark blue palette
+with Liberation Serif) and **Petal** (a warm rose palette with Carlito). The
+choice is saved locally and restored on the next launch.
 
 ## How it works
 
@@ -158,31 +166,31 @@ source.
 ### Linux AppImage
 
 ```sh
-chmod +x "Sans-AI-Desktop-1.2.0-linux-x86_64.AppImage"
-"./Sans-AI-Desktop-1.2.0-linux-x86_64.AppImage"
+chmod +x "Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage"
+"./Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage"
 ```
 
 If FUSE is not available:
 
 ```sh
-"./Sans-AI-Desktop-1.2.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install "./Sans-AI-Desktop-1.2.0-linux-amd64.deb"
+sudo apt install "./Sans-AI-Desktop-1.3.0-linux-amd64.deb"
 ```
 
 ### Fedora / RHEL
 
 ```sh
-sudo dnf install "./Sans-AI-Desktop-1.2.0-linux-x86_64.rpm"
+sudo dnf install "./Sans-AI-Desktop-1.3.0-linux-x86_64.rpm"
 ```
 
 ### Windows
 
-Run `Sans-AI-Desktop-Setup-1.2.0.exe` and follow the installer. The portable executable
+Run `Sans-AI-Desktop-Setup-1.3.0.exe` and follow the installer. The portable executable
 needs no installation.
 
 ### Tray behaviour
@@ -331,18 +339,18 @@ automatically.
 
 ### Cut a release
 
-The current release is **1.2**. In `package.json` it is written in full semver
-form as `1.2.0`, because electron-builder requires three version parts. The tag
-may be `v1.2` or `v1.2.0`; both are treated as the same version by the workflow.
+The current release is **1.3**. In `package.json` it is written in full semver
+form as `1.3.0`, because electron-builder requires three version parts. The tag
+may be `v1.3` or `v1.3.0`; both are treated as the same version by the workflow.
 Add the release notes at `.github/release-notes/<tag>.md` (for example
-`.github/release-notes/v1.2.md`); the filename must match the tag exactly.
+`.github/release-notes/v1.3.md`); the filename must match the tag exactly.
 
 ```sh
 npm version patch --no-git-tag-version   # only if bumping
 git add package.json package-lock.json
-git commit -m "Release 1.2.0"
-git tag v1.2
-git push origin main v1.2
+git commit -m "Release 1.3.0"
+git tag v1.3
+git push origin main v1.3
 ```
 
 The workflow then:
@@ -383,13 +391,14 @@ Linux machine with the fonts listed above.
 ```text
 desktop/
 ├── .github/workflows/release.yml   CI: builds Linux and Windows packages
-├── build/                          App icon (.png, .ico)
+├── build/                          App icons and README screenshot
 ├── electron/
 │   ├── main.js                     Windows, tray, menus, custom protocol, IPC
 │   └── preload.js                  window.desktop bridge
 ├── public/
 │   ├── fonts/                      Cipher templates, fallbacks, licences
 │   ├── standard_fonts/             PDF.js standard font data
+│   ├── theme-init.js               Applies the saved theme before first paint
 │   └── tray.png                    Tray icon
 ├── scripts/
 │   ├── build-fonts.mjs             Regenerates templates and fallbacks
@@ -446,7 +455,7 @@ changes. It contains settings, drafts and the last result. Nothing is uploaded.
 **The AppImage will not start / FUSE missing**
 
 ```sh
-"./Sans-AI-Desktop-1.2.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 **No tray icon on Linux**
